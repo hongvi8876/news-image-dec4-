@@ -35,8 +35,8 @@ if (head.readUInt32BE(12) !== 0x49484452) {
 }
 const width = head.readUInt32BE(16);
 const height = head.readUInt32BE(20);
-if (width > 1024 || height > 1024) {
-  console.error(`entry.png is ${width}x${height}, over the 1024x1024 cap`);
+if (width !== 1024 || height !== 1024) {
+  console.error(`entry.png is ${width}x${height}, must be exactly 1024x1024`);
   process.exit(1);
 }
 console.log(`entry.png OK: ${width}x${height}, ${bytes} bytes`);
